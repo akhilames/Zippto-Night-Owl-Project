@@ -1,0 +1,11 @@
+﻿import pandas as pd
+refunds = pd.read_csv('data/refunds.csv', parse_dates=['created_at_ist'])
+clean = pd.read_csv('data/orders_clean.csv', parse_dates=['created_at_ist'])
+print('REFUND SHAPE', refunds.shape)
+print('REFUND COLS', list(refunds.columns))
+print(refunds.head(10).to_string())
+print('\nREFUND GMV stats', refunds['gmv'].describe().to_dict())
+print('\nREFUND sample order_ids', refunds['order_id'].head(10).tolist())
+print('Overlap with delivered order_ids:', refunds['order_id'].isin(clean['order_id']).sum())
+print('\nREFUND city counts', refunds['city_clean'].value_counts().to_dict())
+print('REFUND hour dist', refunds['created_at_ist'].dt.hour.value_counts().sort_index().to_dict())

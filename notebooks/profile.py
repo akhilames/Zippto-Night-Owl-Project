@@ -1,0 +1,10 @@
+﻿import pandas as pd
+df = pd.read_csv('data/raw/orders.csv')
+print('SHAPE', df.shape)
+print(df.dtypes)
+print('CITIES', df['city'].unique())
+print('SRC', df['source_system'].value_counts().to_dict())
+print('STATUS', df['status'].value_counts().to_dict())
+print('TEST', df['is_test'].value_counts().to_dict())
+print('NEG_GMV', int((df['gmv'] < 0).sum()))
+print('UTC_Z', int(df['created_at'].astype(str).str.endswith('Z').sum()))

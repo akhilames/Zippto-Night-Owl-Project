@@ -1,0 +1,11 @@
+﻿import json, pandas as pd
+print('=== cost_sheet.json ===')
+print(json.dumps(json.load(open('data/raw/cost_sheet.json')), indent=2))
+print('\n=== cost_rider_by_hour.csv ===')
+print(pd.read_csv('data/raw/cost_rider_by_hour.csv').to_string())
+print('\n=== stores.csv ===')
+print(pd.read_csv('data/raw/stores.csv').head(10).to_string())
+print('\n=== stores columns/shape ===')
+s = pd.read_csv('data/raw/stores.csv'); print(s.shape, list(s.columns))
+print('\n=== experiment_assignment head ===')
+e = pd.read_csv('data/raw/experiment_assignment.csv'); print(e.shape, list(e.columns)); print(e.head().to_string())
