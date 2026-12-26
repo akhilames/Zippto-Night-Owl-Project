@@ -20,3 +20,6 @@ See [CFO_memo.md](CFO_memo.md) — Stop blanket night free delivery; night CM/or
 
 ## M7 AI Judgment
 See [AI_judgment.md](AI_judgment.md) — AI helped with pandas/stat code; caught 3 AI mistakes (city mapping spaces, tz-aware comparison crash, refund `-R` join).
+
+## Bonus Analysis
+See [Bonus.md](Bonus.md) — Night users day orders per user (3.98 vs 3.97) and 4-week night forecast (Week 9-12: 3436, 3384, 3332, 3281).
