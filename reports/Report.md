@@ -23,3 +23,17 @@ See [AI_judgment.md](AI_judgment.md) — AI helped with pandas/stat code; caught
 
 ## Bonus Analysis
 See [Bonus.md](Bonus.md) — Night users day orders per user (3.98 vs 3.97) and 4-week night forecast (Week 9-12: 3436, 3384, 3332, 3281).
+
+## M1 Data Quality Audit (Before -> After)
+| Issue | Before | Fix | After |
+|---|---|---|---|
+| Raw rows | 340,249 | - | 340,249 |
+| Duplicate order_id rows | 3,702 extra | drop_duplicates(order_id, keep='first') | 336,547 |
+| Test orders (`is_test=True`) | 900 | filter out | 335,647 |
+| City spellings | 13 variants / 4 cities | strip + lower + map | 0 nulls, 4 cities |
+| UTC timestamps (`legacy_pos`) | 102,224 | +5:30 convert to IST | 0 UTC rows |
+| Refunds (negative rows, `-R`) | 10,005 total | separate refunds, strip `-R` to link | 5,710 since launch linked |
+| Delivered clean orders (Q1) | - | status == DELIVERED | 316,981 |
+
+## Queries
+Full SQL for all 12 questions: `sql/12_questions.sql`
