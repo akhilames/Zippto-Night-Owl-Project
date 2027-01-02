@@ -1,0 +1,3 @@
+Estimated ATE (linear regression, controlling pre_launch_orders): 0.0966
+Placebo treatment ATE: -0.0006 (should be ~0)
+Random common cause ATE: 0.0966 (should be close to original)
